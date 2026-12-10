@@ -709,6 +709,23 @@ section {
 @media (max-width: 600px) {
   .leaf-left, .leaf-right { display: none; }
 }
+
+/* -- GUESTBOOK -- */
+.guestbook-section{background:var(--bg-alt)}
+.guestbook-form{max-width:480px;margin:2rem auto 0;display:flex;flex-direction:column;gap:1rem}
+.guestbook-form input,.guestbook-form textarea{width:100%;padding:.85rem 1rem;font-family:var(--body);font-size:.95rem;color:var(--fg);background:var(--cream);border:1px solid var(--divider);border-radius:6px;outline:none;transition:border-color .3s;box-sizing:border-box}
+.guestbook-form input:focus,.guestbook-form textarea:focus{border-color:var(--gold)}
+.guestbook-form textarea{min-height:100px;resize:vertical}
+.guestbook-form input::placeholder,.guestbook-form textarea::placeholder{color:var(--fg-soft);opacity:.6}
+.guestbook-submit{align-self:center;padding:.75rem 2.5rem;font-family:var(--body);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);background:var(--accent);border:none;border-radius:4px;cursor:pointer;transition:background .3s,transform .2s}
+.guestbook-submit:hover{background:var(--accent-light);transform:translateY(-1px)}
+.guestbook-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.guestbook-messages{max-width:580px;margin:3rem auto 0;display:flex;flex-direction:column;gap:1.5rem}
+.guestbook-msg{background:var(--cream);border-radius:8px;padding:1.5rem;border-left:3px solid var(--gold);text-align:left;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.guestbook-msg-text{font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--fg);line-height:1.6;margin-bottom:.75rem}
+.guestbook-msg-author{font-family:var(--body);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.guestbook-empty{color:var(--fg-soft);font-style:italic;font-size:.9rem}
+.guestbook-status{text-align:center;font-family:var(--body);font-size:.85rem;color:var(--gold);margin-top:.5rem;min-height:1.5em}
 </style>
 
 <!-- ââââââââââââââââââââââââââââââââââââââââââ
@@ -986,6 +1003,21 @@ section {
     });
   }, { threshold: 0.15 });
   els.forEach(function(el){ obs.observe(el); });
+})();
+
+// -- Guestbook --
+(function(){
+  var SK="ry_guestbook",form=document.getElementById("gbForm"),ni=document.getElementById("gbName"),mi=document.getElementById("gbMsg"),btn=document.getElementById("gbBtn"),st=document.getElementById("gbStatus"),ct=document.getElementById("gbMessages");
+  function load(){try{return JSON.parse(localStorage.getItem(SK)||"[]")}catch(e){return[]}}
+  function save(m){try{localStorage.setItem(SK,JSON.stringify(m))}catch(e){}}
+  function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+  function render(){var msgs=load();ct.innerHTML="";if(!msgs.length){ct.innerHTML='<p class="guestbook-empty">Be the first to leave a message!</p>';return;}
+    msgs.slice().reverse().forEach(function(m){var c=document.createElement("div");c.className="guestbook-msg";
+      c.innerHTML='<p class="guestbook-msg-text">\u201C'+esc(m.message)+'\u201D</p><p class="guestbook-msg-author">\u2014 '+esc(m.name)+'</p>';ct.appendChild(c)});}
+  form.addEventListener("submit",function(e){e.preventDefault();var n=ni.value.trim(),mg=mi.value.trim();if(!n||!mg)return;btn.disabled=true;btn.textContent="Sending...";
+    var msgs=load();msgs.push({name:n,message:mg,date:new Date().toISOString()});save(msgs);render();
+    ni.value="";mi.value="";st.textContent="Thank you for your beautiful wishes!";btn.disabled=false;btn.textContent="Send Wishes";setTimeout(function(){st.textContent=""},4000)});
+  render();
 })();
 </script>
 </body>
