@@ -148,6 +148,8 @@ body {
   padding: 2rem;
 }
 
+
+    .splash-photo{width:200px;height:200px;border-radius:50%;object-fit:cover;object-position:center 15%;border:3px solid rgba(184,149,106,0.4);box-shadow:0 0 40px rgba(184,149,106,0.15),0 0 80px rgba(0,0,0,0.2);margin-bottom:1.8rem;opacity:0;animation:splashFade 1.2s ease 0.2s forwards}@media(min-width:500px){.splash-photo{width:260px;height:260px}}
 .splash-monogram {
   font-family: var(--display);
   font-weight: 300;
@@ -749,7 +751,7 @@ section {
   </svg>
 
   <div class="splash-content">
-    <p class="splash-monogram">R &bull; Y</p>
+    <img class="splash-photo" src="data:image/jpeg;base64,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" alt="Rahma & Youssef">
     <h1 class="splash-names">
       Rahma
       <span class="splash-amp">&amp;</span>
@@ -758,7 +760,7 @@ section {
     <p class="splash-date">24 &middot; December &middot; 2026</p>
     <div class="splash-cta">
       <button class="splash-btn" id="enterBtn">
-        Open Invitation
+        Click Here
         <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
