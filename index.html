@@ -625,6 +625,24 @@ section {
   color: var(--fg-soft);
 }
 
+  <!-- GUESTBOOK -->
+  <section class="gutter guestbook-section" style="padding-top:4rem;padding-bottom:4rem">
+    <div class="section-inner reveal">
+      <p class="section-label">Leave a Message</p>
+      <h2 class="section-heading">Our Guestbook</h2>
+      <p class="section-text">Share your love, wishes, and blessings with the happy couple.</p>
+      <form class="guestbook-form" id="gbForm" onsubmit="return false">
+        <input type="text" id="gbName" placeholder="Your Name" required maxlength="60">
+        <textarea id="gbMsg" placeholder="Write your message..." required maxlength="500"></textarea>
+        <button type="submit" class="guestbook-submit" id="gbBtn">Send Wishes</button>
+      </form>
+      <div class="guestbook-status" id="gbStatus"></div>
+      <div class="guestbook-messages" id="gbMessages">
+        <p class="guestbook-empty" id="gbEmpty">Be the first to leave a message!</p>
+      </div>
+    </div>
+  </section>
+
 /* ââ FOOTER ââ */
 .footer {
   padding-block: 3rem;
